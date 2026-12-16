@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
 import { LegalLayout, LegalSection } from './components/LegalLayout';
 import { LEGAL_ENTITY } from './constants/legalEntity';
+import { ROUTE_SEO } from '../seo/seoConfig';
+import { usePageSeo } from '../seo/usePageSeo';
 
 const UPDATED_AT = LEGAL_ENTITY.effectiveDate;
 
@@ -10,9 +11,7 @@ const UPDATED_AT = LEGAL_ENTITY.effectiveDate;
  * enlazarla directamente: no requiere sesion.
  */
 export default function TermsScreen() {
-  useEffect(() => {
-    document.title = 'Términos y Condiciones · Transfer Black';
-  }, []);
+  usePageSeo(ROUTE_SEO.terms);
 
   return (
     <LegalLayout title="Términos y Condiciones" updatedAt={UPDATED_AT} showDraftBanner={false}>

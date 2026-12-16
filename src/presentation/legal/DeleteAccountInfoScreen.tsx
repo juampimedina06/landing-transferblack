@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { LegalLayout, LegalSection } from './components/LegalLayout';
 import { LEGAL_ENTITY } from './constants/legalEntity';
+import { ROUTE_SEO } from '../seo/seoConfig';
+import { usePageSeo } from '../seo/usePageSeo';
 
 /**
  * Página pública de Eliminación de Cuenta y Datos (`/eliminar-cuenta`).
@@ -9,9 +10,7 @@ import { LEGAL_ENTITY } from './constants/legalEntity';
  * pasajeros y conductores puedan solicitar la baja incluso sin la app instalada.
  */
 export default function DeleteAccountInfoScreen() {
-  useEffect(() => {
-    document.title = 'Eliminación de Cuenta y Datos · Transfer Black';
-  }, []);
+  usePageSeo(ROUTE_SEO.deleteAccount);
 
   return (
     <LegalLayout

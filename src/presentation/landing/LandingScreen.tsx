@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { CheckCircle2, ShieldCheck } from 'lucide-react';
 import heroSedanImg from '../../assets/landing/hero-sedan.jpg';
 import { LandingNavbar } from './components/LandingNavbar';
@@ -7,10 +7,13 @@ import { ServicesBentoGrid } from './components/ServicesBentoGrid';
 import { CorporateSection } from './components/CorporateSection';
 import { SafetyVaultSection } from './components/SafetyVaultSection';
 import { DriversRecruitmentSection } from './components/DriversRecruitmentSection';
+import { LocalCoverageSection } from './components/LocalCoverageSection';
 import { FaqSection } from './components/FaqSection';
 import { LandingFooter } from './components/LandingFooter';
 import { PassengerAppFloatingDock } from './components/PassengerAppFloatingDock';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { ROUTE_SEO } from '../seo/seoConfig';
+import { usePageSeo } from '../seo/usePageSeo';
 import {
   BlurText,
   InfiniteMarquee,
@@ -31,9 +34,7 @@ const MARQUEE_ITEMS = [
 export const LandingScreen: React.FC = () => {
   const [cookiePreferencesOpen, setCookiePreferencesOpen] = useState(false);
 
-  useEffect(() => {
-    document.title = 'Transfer Black · Movilidad Ejecutiva y Corporativa en Córdoba';
-  }, []);
+  usePageSeo(ROUTE_SEO.home);
 
   return (
     <div className="min-h-screen overflow-x-clip bg-platinum dark:bg-obsidian text-obsidian dark:text-platinum font-montserrat transition-colors selection:bg-champagne-gold selection:text-obsidian">
@@ -48,9 +49,11 @@ export const LandingScreen: React.FC = () => {
           {/* Background Photo + Cinematic Obsidian Gradient */}
           <img
             src={heroSedanImg}
-            alt="Vehículo ejecutivo Transfer Black en avenida de noche"
+            alt="Vehículo ejecutivo Transfer Black ofreciendo servicio de remis privado y transfer en Córdoba"
             width={1920}
             height={1080}
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
           />
           <div
@@ -79,7 +82,7 @@ export const LandingScreen: React.FC = () => {
                 </h1>
 
                 <p className="text-sm sm:text-lg text-ash leading-relaxed max-w-xl">
-                  Traslados inmediatos, reservas al aeropuerto, cuentas corporativas por PIN y logística especial con conductores entrevistados presencialmente en Córdoba.
+                  Remis ejecutivo y traslados inmediatos, transfer al Aeropuerto Taravella, cuentas corporativas por PIN, grúa 24/7, colectivos para eventos y fletes con conductores entrevistados presencialmente en Córdoba.
                 </p>
 
                 {/* Trust micro-items */}
@@ -117,6 +120,9 @@ export const LandingScreen: React.FC = () => {
 
         {/* FULL-BLEED 50/50 DRIVERS SECTION WITH COCKPIT PHOTO */}
         <DriversRecruitmentSection />
+
+        {/* LOCAL SEO COVERAGE & CORDOBA CORRIDORS */}
+        <LocalCoverageSection />
 
         {/* OPEN HAIRLINE FAQ ACCORDION */}
         <FaqSection />

@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { LegalLayout, LegalSection } from './components/LegalLayout';
 import { LEGAL_ENTITY } from './constants/legalEntity';
+import { ROUTE_SEO } from '../seo/seoConfig';
+import { usePageSeo } from '../seo/usePageSeo';
 
 const DRIVER_PRIVACY_UPDATED_AT = '12 de diciembre de 2026 — Versión 1.2';
 
@@ -11,9 +13,9 @@ const DRIVER_PRIVACY_UPDATED_AT = '12 de diciembre de 2026 — Versión 1.2';
  * y declarada en Google Play Console / App Store Connect.
  */
 export default function DriverPrivacyScreen() {
-  useEffect(() => {
-    document.title = 'Política de Privacidad — Conductores · Transfer Black';
+  usePageSeo(ROUTE_SEO.driverPrivacy);
 
+  useEffect(() => {
     if (window.location.hash) {
       const targetId = window.location.hash.slice(1);
       const element = document.getElementById(targetId);

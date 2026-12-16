@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { LegalLayout, LegalSection } from './components/LegalLayout';
 import { LEGAL_ENTITY } from './constants/legalEntity';
+import { ROUTE_SEO } from '../seo/seoConfig';
+import { usePageSeo } from '../seo/usePageSeo';
 
 /**
  * Página pública de Términos y Condiciones para Conductores (`/terminos-conductores`).
@@ -9,9 +10,7 @@ import { LEGAL_ENTITY } from './constants/legalEntity';
  * utilizado en Transfer Black Conductor.
  */
 export default function DriverTermsScreen() {
-  useEffect(() => {
-    document.title = 'Términos y Condiciones — Conductores · Transfer Black';
-  }, []);
+  usePageSeo(ROUTE_SEO.driverTerms);
 
   return (
     <LegalLayout

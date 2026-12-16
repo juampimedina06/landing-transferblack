@@ -191,6 +191,12 @@ export const LANDING_FAQS: readonly FaqItem[] = [
       'Antes de confirmar tu viaje conocés la tarifa estimada según la distancia por fracciones de 110 metros y la franja horaria (tarifa diurna de 06:00 a 22:00 h y nocturna de 22:00 a 06:00 h). Podés abonar con Mercado Pago, en efectivo al conductor o con el saldo de tu empresa activando el Modo Empresa.',
   },
   {
+    id: 'aeropuerto',
+    question: '¿Ofrecen transfer y traslados reservados al Aeropuerto Taravella de Córdoba?',
+    answer:
+      'Sí. Podés reservar tu transfer desde o hacia el Aeropuerto Internacional Ingeniero Ambrosio Taravella (COR), la Terminal de Ómnibus o Ciudad Empresaria con fecha y hora exacta. Nuestra mesa operativa en Córdoba pre-asigna un conductor verificado y monitorea tu reserva las 24 horas.',
+  },
+  {
     id: 'invitado',
     question: '¿Puedo pedir un auto para otra persona que no tiene la aplicación instalada?',
     answer:
@@ -203,6 +209,18 @@ export const LANDING_FAQS: readonly FaqItem[] = [
       'La empresa da de alta su cuenta corporativa con centros de costo, límites por colaborador y saldo prepago o cuenta corriente. Cada empleado ingresa por única vez su PIN corporativo en la app de pasajero y selecciona "Modo Empresa" al viajar, sin adelantar dinero ni juntar comprobantes en papel.',
   },
   {
+    id: 'servicios-especiales',
+    question: '¿También realizan servicios de grúa, alquiler de colectivos y fletes en Córdoba?',
+    answer:
+      'Sí. Además de remis ejecutivo y traslados privados, coordinamos por WhatsApp servicio de grúa y auxilio vehicular 24/7 en Córdoba Capital y rutas cercanas, colectivos y minibuses para eventos, congresos y contingentes, y fletes o logística urbana para cargas y mudanzas puntuales.',
+  },
+  {
+    id: 'cobertura-seguridad',
+    question: '¿Qué zonas cubren y cómo verifican a los conductores?',
+    answer:
+      'Operamos en toda Córdoba Capital (Centro, Nueva Córdoba, Cerro de las Rosas, Villa Belgrano, General Paz, Güemes, Alta Córdoba, Ciudad Empresaria, Aeropuerto Taravella) y Gran Córdoba. Cada conductor aprueba 7 validaciones documentales (DNI, licencia profesional D1, seguro para transportados, antecedentes penales nacionales y provinciales, registro de ofensores sexuales e ITV/RTO) más una entrevista presencial obligatoria en nuestra oficina bajo la Ordenanza 13.549.',
+  },
+  {
     id: 'reembolso',
     question: '¿Qué pasa si pago con Mercado Pago y necesito cancelar el viaje?',
     answer:
@@ -213,6 +231,62 @@ export const LANDING_FAQS: readonly FaqItem[] = [
     question: 'Soy conductor: ¿cómo veo mis ganancias y cuándo cobro?',
     answer:
       'Al finalizar cada viaje la aplicación muestra con total transparencia la tarifa abonada por el pasajero, la comisión exacta que retiene la empresa y tu ganancia neta. Contás con liquidación semanal automática sin costo o retiros inmediatos a tu CBU, CVU o Alias.',
+  },
+] as const;
+
+export interface CoverageAreaGroup {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+  places: readonly string[];
+}
+
+export const CORDOBA_COVERAGE_GROUPS: readonly CoverageAreaGroup[] = [
+  {
+    id: 'aeropuerto-polos',
+    tag: 'Aeropuerto & Polos Corporativos',
+    title: 'Transfer al Aeropuerto Taravella y centros de negocios',
+    description:
+      'Traslados ejecutivos con reserva anticipada, espera coordinada y seguimiento en vivo para vuelos nacionales, internacionales y agenda corporativa.',
+    places: [
+      'Aeropuerto Ing. Ambrosio Taravella (COR)',
+      'Ciudad Empresaria',
+      'Terminal de Ómnibus T1 y T2',
+      'Centro de Convenciones Córdoba',
+      'Parque Industrial Córdoba',
+      'Campus UBP y Siglo 21',
+    ],
+  },
+  {
+    id: 'cordoba-capital',
+    tag: 'Córdoba Capital',
+    title: 'Remis ejecutivo y traslados privados puerta a puerta',
+    description:
+      'Cobertura las 24 horas en los principales barrios residenciales, comerciales y hoteleros de la ciudad de Córdoba.',
+    places: [
+      'Centro y Microcentro',
+      'Nueva Córdoba',
+      'Cerro de las Rosas',
+      'Villa Belgrano y Urca',
+      'General Paz y Alta Córdoba',
+      'Güemes, Cofico y Barrio Jardín',
+    ],
+  },
+  {
+    id: 'gran-cordoba',
+    tag: 'Gran Córdoba & Rutas',
+    title: 'Viajes regionales, eventos y logística especial 24/7',
+    description:
+      'Traslados particulares, colectivos para contingentes, grúa de auxilio vehicular y fletes urbanos hacia localidades del área metropolitana y sierras.',
+    places: [
+      'Villa Allende y Mendiolaza',
+      'Río Ceballos y Unquillo',
+      'Villa Carlos Paz',
+      'Alta Gracia',
+      'La Calera y Malagueño',
+      'Jesús María y Sierras Chicas',
+    ],
   },
 ] as const;
 

@@ -31,7 +31,9 @@ export function LegalLayout({
     <div className="min-h-screen bg-obsidian font-montserrat text-gray-300">
       <header className="border-b border-dark-border bg-obsidian px-4 py-4">
         <div className="mx-auto flex max-w-3xl items-center gap-3">
-          <img src={transferLogo} alt="Transfer Black" className="h-7 w-auto" />
+          <Link to="/" aria-label="Ir al inicio de Transfer Black">
+            <img src={transferLogo} alt="Transfer Black" width={28} height={28} className="h-7 w-auto" />
+          </Link>
           <span className="ml-auto text-xs font-semibold uppercase tracking-widest text-gray-500">
             {title}
           </span>
@@ -60,7 +62,7 @@ export function LegalLayout({
               {LEGAL_ENTITY.supportPhone}
             </a>
           </p>
-          <Link to="/track" className="text-xs font-medium text-champagne-gold hover:underline">
+          <Link to="/" className="text-xs font-medium text-champagne-gold hover:underline">
             Volver a Transfer Black
           </Link>
         </div>

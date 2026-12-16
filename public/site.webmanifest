@@ -1,0 +1,22 @@
+{
+  "name": "Transfer Black · Movilidad Ejecutiva y Logística en Córdoba",
+  "short_name": "Transfer Black",
+  "description": "Traslados ejecutivos, remis privado, transfer al Aeropuerto Taravella, cuentas corporativas, grúa 24/7, colectivos y fletes en Córdoba.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0A0F",
+  "theme_color": "#0B0A0F",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

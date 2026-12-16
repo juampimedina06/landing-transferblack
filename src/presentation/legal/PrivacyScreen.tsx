@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
 import { LegalLayout, LegalSection } from './components/LegalLayout';
 import { LEGAL_ENTITY } from './constants/legalEntity';
+import { ROUTE_SEO } from '../seo/seoConfig';
+import { usePageSeo } from '../seo/usePageSeo';
 
 const UPDATED_AT = LEGAL_ENTITY.effectiveDate;
 
@@ -9,9 +10,7 @@ const UPDATED_AT = LEGAL_ENTITY.effectiveDate;
  * desde el registro y Mi cuenta de la app, y desde las tiendas de apps.
  */
 export default function PrivacyScreen() {
-  useEffect(() => {
-    document.title = 'Política de Privacidad · Transfer Black';
-  }, []);
+  usePageSeo(ROUTE_SEO.privacy);
 
   return (
     <LegalLayout title="Política de Privacidad" updatedAt={UPDATED_AT} showDraftBanner={false}>

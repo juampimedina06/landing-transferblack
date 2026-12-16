@@ -73,15 +73,19 @@ export const SafetyVaultSection: React.FC = () => {
           </div>
         </RevealOnScroll>
 
-        {/* Right Column: Clean Interactive 7-Point Editorial Accordion List (NOT boxed cards) */}
+        {/* Right Column: Clean Interactive 7-Point Editorial Accordion List (all details stay in DOM for SEO) */}
         <div className="lg:col-span-7 divide-y divide-charcoal/15 dark:divide-charcoal border-y border-charcoal/15 dark:border-charcoal">
           {SAFETY_SEVEN_POINTS.map((item) => {
             const isSelected = item.id === selectedId;
+            const panelId = `safety-panel-${item.id}`;
+            const triggerId = `safety-trigger-${item.id}`;
             return (
               <div key={item.id} className="transition-colors">
                 <button
+                  id={triggerId}
                   type="button"
                   aria-expanded={isSelected}
+                  aria-controls={panelId}
                   onClick={() => setSelectedId(item.id)}
                   className="w-full py-6 px-2 flex items-center justify-between gap-4 text-left cursor-pointer group"
                 >
@@ -120,11 +124,20 @@ export const SafetyVaultSection: React.FC = () => {
                   />
                 </button>
 
-                {isSelected && (
-                  <div className="pb-6 pl-10 sm:pl-14 pr-4 text-sm text-obsidian/75 dark:text-ash leading-relaxed">
-                    <p>{item.detail}</p>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={triggerId}
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                    isSelected ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="pb-6 pl-10 sm:pl-14 pr-4 text-sm text-obsidian/75 dark:text-ash leading-relaxed">
+                      <p>{item.detail}</p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
