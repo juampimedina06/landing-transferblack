@@ -39,6 +39,12 @@ export const ROUTE_SEO = {
       'Política de privacidad, verificación documental y tratamiento de datos personales para conductores registrados en Transfer Black Córdoba.',
     path: '/privacidad-conductores',
   },
+  download: {
+    title: 'Descargar la app · Transfer Black',
+    description:
+      'Descargá gratis la app de pasajeros de Transfer Black para Android (Google Play) o iPhone (App Store) y pedí tu remis ejecutivo en Córdoba.',
+    path: '/descargar',
+  },
   deleteAccount: {
     title: 'Eliminación de Cuenta y Datos · Transfer Black',
     description:

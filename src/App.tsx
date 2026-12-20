@@ -5,6 +5,7 @@ import PrivacyScreen from './presentation/legal/PrivacyScreen';
 import DriverTermsScreen from './presentation/legal/DriverTermsScreen';
 import DriverPrivacyScreen from './presentation/legal/DriverPrivacyScreen';
 import DeleteAccountInfoScreen from './presentation/legal/DeleteAccountInfoScreen';
+import DownloadScreen from './presentation/download/DownloadScreen';
 
 function App() {
   return (
@@ -12,6 +13,9 @@ function App() {
       <Routes>
         {/* Landing pública principal */}
         <Route path="/" element={<LandingScreen />} />
+
+        {/* Descarga de la app de pasajeros: un botón por tienda */}
+        <Route path="/descargar" element={<DownloadScreen />} />
 
         {/* Políticas y páginas legales públicas */}
         <Route path="/terminos" element={<TermsScreen />} />
