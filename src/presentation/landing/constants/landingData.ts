@@ -21,7 +21,7 @@ export const WHATSAPP_LINES: readonly WhatsAppLine[] = [
 ] as const;
 
 export const APP_DOWNLOAD_LINKS = {
-  passengerAndroidUrl: 'https://play.google.com/store/apps',
+  passengerAndroidUrl: 'https://play.google.com/store/apps/details?id=com.transferblack.passenger',
   passengerIosUrl: 'https://apps.apple.com/ar',
   driverAndroidUrl: 'https://play.google.com/store/apps',
   driverIosUrl: 'https://apps.apple.com/ar',
